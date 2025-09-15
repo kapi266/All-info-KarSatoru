@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL INFO KARSTORE</title>
+    <link rel="icon" type="image/x-icon" href="https://img1.pixhost.to/images/8647/639883576_zion.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            text-transform: capitalize;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #d6eef1 0%, #e8f4f8 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            text-rendering: optimizeLegibility;
+        }
+        
+        /* Container utama */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        /* Header dengan logo */
+        .header {
+            background: linear-gradient(to right, #cc0000, #ff3333);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #0000ff;
+        }
+        
+        .logo {
+            max-width: 200px;
+            height: auto;
+            border: 3px solid #0000ff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .store-title {
+            color: #0000ff;
+            margin-top: 10px;
+            font-size: 28px;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Multi-column layout [citation:3][citation:7] */
+        .columns-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px;
+            background: #f9f9f9;
+        }
+        
+        /* Kolom individual */
+        .column {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #cc0000;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Judul kolom */
+        .column-title {
+            color: #cc0000;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0000ff;
+            text-align: center;
+        }
+        
+        /* Item dalam kolom */
+        .item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            border-left: 4px solid #0000ff;
+            transition: all 0.3s ease;
+        }
+        
+        .item:hover {
+            background: #e0f0ff;
+            transform: translateX(5px);
+        }
+        
+        .item-title {
+            color: #0000ff;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .item-desc {
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .price {
+            color: #cc0000;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        /* Tombol belanja */
+        .btn-belanja {
+            display: inline-block;
+            background: linear-gradient(to right, #cc0000, #ff3333);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(204, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-belanja:hover {
+            background: linear-gradient(to right, #ff3333, #cc0000);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(204, 0, 0, 0.4);
+        }
+        
+        /* Tabel payment [citation:2][citation:6] */
+        .payment-method {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .payment-method tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .payment-method td {
+            padding: 12px;
+        }
+        
+        .payment-method td:first-child {
+            font-weight: 600;
+            color: #0000ff;
+            width: 30%;
+        }
+        
+        /* QR Code */
+        .qris-image {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #0000ff;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Link grup */
+        .link-group {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            border-left: 4px solid #cc0000;
+        }
+        
+        .link-group a {
+            color: #0000ff;
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            margin: 10px 0;
+            transition: color 0.3s ease;
+        }
+        
+        .link-group a:hover {
+            color: #cc0000;
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(to right, #cc0000, #ff3333);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 5px solid #0000ff;
+        }
+        
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            .columns-container {
+                flex-direction: column;
+            }
+            
+            .column {
+                min-width: 100%;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .store-title {
+                font-size: 24px;
+            }
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .column {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .column:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        
+        .column:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .column:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header class="header">
+            <img src="https://img1.pixhost.to/images/8647/639883576_zion.jpg" alt="KARSTORE Logo" class="logo">
+            <h1 class="store-title">ALL INFO KARSTORE</h1>
+        </header>
+        
+        <div class="columns-container">
+            <!-- Kolom STORE -->
+            <div class="column">
+                <h2 class="column-title">STORE</h2>
+                
+                <div class="item">
+                    <h3 class="item-title">OPEN PANEL PUBLIC</h3>
+                    <p class="item-desc">Berbagai pilihan paket data dengan harga terjangkau</p>
+                    <p class="price">· 3 GB/1K</p>
+                    <p class="price">· 4GB/1,5K</p>
+                    <p class="price">· 5GB/2K</p>
+                    <p class="price">· 6GB/2,5K</p>
+                    <p class="price">· 7GB/3K</p>
+                    <p class="price">· 8GB/3,5K</p>
+                    <p class="price">· 9GB/4K</p>
+                    <p class="price">· 10GB/4,5K</p>
+                    <p class="price">· UNLI/5K</p>
+                    <a href="https://wa.me/6282117927716" class="btn-belanja">BELANJA</a>
+                </div>
+                
+                <div class="item">
+                    <h3 class="item-title">LOGO</h3>
+                    <p class="price">· MURLOG 2K</p>
+                    <p class="price">· JASLOG</p>
+                    <a href="https://wa.me/6282117927716" class="btn-belanja">BELANJA</a>
+                </div>
+                
+                <div class="item">
+                    <h3 class="item-title">SC BUG AND PUSHKONTAK/JPM/JAGA GB</h3>
+                    <p class="price">· SC PUSHKONTAK PRIB/3K</p>
+                    <p class="price">· SC BUG POISON DAN ZODIACK/SC 10K</p>
+                    <a href="https://wa.me/6282117927716" class="btn-belanja">BELANJA</a>
+                </div>
+                
+                <div class="item">
+                    <h3 class="item-title">SEWA JASA PUSHKONTAK</h3>
+                    <p class="price">· 1 JAM 1K</p>
+                    <p class="price">· 2 JAM 1,5K</p>
+                    <p class="price">· 3 JAM 2K</p>
+                    <p class="price">· 4 JAM 2,5K</p>
+                    <p class="price">· 5 JAM 3K</p>
+                    <p class="item-desc">KENAPA GW PERJAM OTOMATIS KALO LU GABISA PAKE BOT DENGAN BAIK PASTI WA MU KENON SARAN JIKA MAU PUSHKONTAK PASTIKAN WA MU JARANG KENON DAN WAKTU MAU PUSHKONTAK SARAN GW JEDA 20 MENIT/ GB</p>
+                    <p class="price">YG PER HARI 1H 5K 2H 8K 3H 10K SEMINGGU 5X LOG 15K</p>
+                    <a href="https://wa.me/6282117927717" class="btn-belanja">BELANJA</a>
+                </div>
+            </div>
+            
+            <!-- Kolom PAYMENT -->
+            <div class="column">
+                <h2 class="column-title">PAYMENT</h2>
+                
+                <div class="item">
+                    <h3 class="item-title">DANA</h3>
+                    <p class="item-desc">082172777855</p>
+                    <p class="item-desc">A/N: Lis**</p>
+                </div>
+                
+                <div class="item">
+                    <h3 class="item-title">GOPAY</h3>
+                    <p class="item-desc">083187841507</p>
+                    <p class="item-desc">A/N: KARSTORE</p>
+                </div>
+                
+                <div class="item">
+                    <h3 class="item-title">QRIS</h3>
+                    <p class="item-desc">A/N: DI QRIS BESERTA BUKTINYA</p>
+                    <img src="https://files.catbox.moe/x62w86.jpg" alt="QRIS Payment" class="qris-image">
+                </div>
+            </div>
+            
+            <!-- Kolom LINK -->
+            <div class="column">
+                <h2 class="column-title">LINK</h2>
+                
+                <div class="link-group">
+                    <h3 class="item-title">LINK CHANNEL PRIBADI BY KARSTORE</h3>
+                    <a href="https://whatsapp.com/channel/0029Vb9Hl2OHFxPA7NEL492C" target="_blank">https://whatsapp.com/channel/0029Vb9Hl2OHFxPA7NEL492C</a>
+                </div>
+                
+                <div class="link-group">
+                    <h3 class="item-title">LINK GC PRIBADI BY KARSTORE</h3>
+                    <a href="https://chat.whatsapp.com/FUPYrz2stde1v0sroAhf3j?mode=ems_copy_c" target="_blank">https://chat.whatsapp.com/FUPYrz2stde1v0sroAhf3j</a>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>&copy; 2025 KARSTORE - All Rights Reserved</p>
+        </footer>
+    </div>
+    
+    <!-- Audio Element [citation:9] -->
+    <audio id="backgroundAudio" autoplay loop>
+        <source src="https://www.example.com/blue-yungkai.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <script>
+        // Fungsi untuk memutar audio otomatis [citation:9]
+        document.addEventListener('DOMContentLoaded', function() {
+            var audio = document.getElementById('backgroundAudio');
+            audio.volume = 0.5; // Set volume to 50%
+            
+            // Play audio setelah interaksi pengguna (kebijakan browser)
+            document.body.addEventListener('click', function() {
+                audio.play().catch(function(error) {
+                    console.log('Autoplay prevented: ', error);
+                });
+            }, { once: true });
+            
+            // Coba putar audio secara otomatis
+            audio.play().catch(function(error) {
+                console.log('Autoplay prevented: ', error);
+            });
+        });
+        
+        // Efek smooth scroll untuk semua link
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
